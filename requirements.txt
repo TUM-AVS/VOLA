@@ -1,0 +1,25 @@
+# Training dependencies. Versions are from the tested environment.
+#
+# Install a torch build that matches your CUDA version FIRST, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch
+torchvision
+numpy==2.2.6
+pillow==12.1.1
+
+# VLM training stack (unsloth pulls most of transformers/peft/bnb transitively;
+# pinned here to the tested versions for reproducibility).
+unsloth==2026.3.4
+unsloth_zoo==2026.3.2
+transformers==5.2.0
+peft==0.18.1
+bitsandbytes==0.49.2
+accelerate==1.13.0
+safetensors==0.7.0
+sentencepiece==0.2.1
+datasets==3.6.0
+trl==0.24.0
+
+# Logging / utilities
+wandb==0.25.1
+tqdm==4.67.3
