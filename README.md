@@ -1,5 +1,23 @@
 # VOLA: Improving Open-World Driving by VLM-Based Semantic Attribute Prediction
 
+## Abstract
+
+Driving in the real world is open-world: a car may encounter a fallen mattress, a deer, or other objects outside its training data.
+Naming them is not enough.
+The system must know how to treat each region: can it drive over it, how severe would a collision be?
+We therefore shift scene perception from category labels to dense action-relevant attributes, where each pixel is labeled by how it should affect motion rather than by object name.
+
+We instantiate this general formulation with two ordered attributes: 7-rank drivability and 5-rank vulnerability.
+We read Qwen3.5 image-token hidden states directly as a spatial semantic representation.
+A lightweight boundary-aware decoder then turns this coarse token grid into sharp full-resolution attribute maps.
+The whole process requires *neither* autoregressive text generation *nor* an external mask model such as SAM.
+
+We train on dense attribute labels built in CARLA and test transfer to real scenes and to novel obstacles never seen in training.
+We compare with vision-only segmenters trained on the same attributes and prompted VLM segmenters.
+Our model matches strong vision-only segmenters on familiar categories and improves transfer to real open-world anomalies, reaching 69.4% mean vulnerability-rank recall versus 57.1% for the best vision-only baseline and 53.9% for the best prompted VLM baseline.
+
+These results show that VLM image tokens provide useful semantic cues for transferring driving attributes to objects outside the training vocabulary.
+
 ## Layout
 
 ```text
@@ -51,3 +69,14 @@ python train.py \
 
 `python train.py --help` lists every option. Weights & Biases logging is off by
 default; pass `--wandb` to enable it.
+
+## Checkpoints
+
+The checkpoints are hosted on [Hugging Face](https://huggingface.co/TUM-AVS/VOLA).
+
+| Model or experiment | Download |
+| --- | --- |
+| VOLA main model | [checkpoints](https://huggingface.co/TUM-AVS/VOLA/tree/main/00_main_model) |
+| Tapped layer ablations | [checkpoints](https://huggingface.co/TUM-AVS/VOLA/tree/main/01_ablation_tap_layer) |
+| PointRend ablations | [checkpoints](https://huggingface.co/TUM-AVS/VOLA/tree/main/02_ablation_pointrend) |
+| Loss ablations | [checkpoints](https://huggingface.co/TUM-AVS/VOLA/tree/main/03_ablation_loss) |
